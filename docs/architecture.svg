@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="619" height="629" viewBox="0 0 619 629" role="img" aria-labelledby="title description">
+  <title id="title">Token-and-duration decoding vs. RNN-T workflow from audio_sim.py to benchmark.py</title>
+  <desc id="description">audio_sim.py synthetic alignment frames + token positions → joint_network.py MockJoint oracle token head + duration head. joint_network.py MockJoint oracle token head + duration head → rnnt_decoder.py blank advances 1 frame. joint_network.py MockJoint oracle token head + duration head → tdt_decoder.py advance by predicted duration. rnnt_decoder.py blank advances 1 frame → benchmark.py equal transcripts? sequential steps + speedup. tdt_decoder.py advance by predicted duration → benchmark.py equal transcripts? sequential steps + speedup.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-graph" class="glyph"><path d="m12 13 13 11-14 12m14-12 11-15M25 24l12 11"/><circle cx="10" cy="11" r="6"/><circle cx="25" cy="24" r="6"/><circle cx="38" cy="8" r="5"/><circle cx="9" cy="38" r="5"/><circle cx="39" cy="37" r="6"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+  </defs>
+  <rect x="1" y="1" width="617" height="627" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M287,99.49 C287,109.14 287,119.47 287,129.73" class="edge-bg"/><path d="M287,99.49 C287,109.14 287,119.47 287,129.73" class="edge"/><polygon class="arrow" points="290.6,129.4 287,139.7 283.39,129.4"/></g>
+    <g class="gray"><path d="M228.93,266.22 C214.33,281.36 198.87,297.4 184.96,311.83" class="edge-bg"/><path d="M228.93,266.22 C214.33,281.36 198.87,297.4 184.96,311.83" class="edge"/><polygon class="arrow" points="187.61,314.27 177.86,319.18 182.42,309.27"/></g>
+    <g class="gray"><path d="M345.46,266.22 C356.45,277.54 367.92,289.36 378.87,300.64" class="edge-bg"/><path d="M345.46,266.22 C356.45,277.54 367.92,289.36 378.87,300.64" class="edge"/><polygon class="arrow" points="381.41,298.08 386,307.98 376.24,303.1"/></g>
+    <g class="gray"><path d="M174.83,398.65 C188.22,412.54 203.9,428.81 219.23,444.7" class="edge-bg"/><path d="M174.83,398.65 C188.22,412.54 203.9,428.81 219.23,444.7" class="edge"/><polygon class="arrow" points="221.42,441.78 225.97,451.7 216.23,446.78"/></g>
+    <g class="gray"><path d="M388.45,410.48 C377.91,421.34 366.53,433.06 355.35,444.58" class="edge-bg"/><path d="M388.45,410.48 C377.91,421.34 366.53,433.06 355.35,444.58" class="edge"/><polygon class="arrow" points="358.1,446.92 348.34,451.8 352.92,441.9"/></g>
+    <g class="ink"><rect class="node" x="140.5" y="0" width="293" height="99" rx="14"/><circle class="well" cx="171.5" cy="49.5" r="20"/><use xlink:href="#i-grid" transform="translate(158.3,36.3) scale(.55)"/><text x="308" y="32.5" class="main">audio_sim.py</text><text x="308" y="55.5" class="sub">synthetic alignment</text><text x="308" y="78.5" class="sub">frames + token positions</text></g>
+    <g class="blue"><rect class="node" x="151" y="143.99" width="272" height="122" rx="14"/><circle class="well" cx="182" cy="204.99" r="20"/><use xlink:href="#i-graph" transform="translate(168.8,191.79) scale(.55)"/><text x="308" y="176.49" class="main">joint_network.py</text><text x="308" y="199.49" class="sub">MockJoint oracle</text><text x="308" y="222.49" class="sub">token head + duration</text><text x="308" y="245.49" class="sub">head</text></g>
+    <g class="blue"><rect class="node" x="0" y="322.49" width="278" height="76" rx="14"/><circle class="well" cx="31" cy="360.49" r="20"/><use xlink:href="#i-code" transform="translate(17.8,347.29) scale(.55)"/><text x="160" y="354.99" class="main">rnnt_decoder.py</text><text x="160" y="377.99" class="sub">blank advances 1 frame</text></g>
+    <g class="blue"><rect class="node" x="305" y="310.99" width="262" height="99" rx="14"/><circle class="well" cx="336" cy="360.49" r="20"/><use xlink:href="#i-code" transform="translate(322.8,347.29) scale(.55)"/><text x="457" y="343.49" class="main">tdt_decoder.py</text><text x="457" y="366.49" class="sub">advance by predicted</text><text x="457" y="389.49" class="sub">duration</text></g>
+    <g class="ink"><rect class="node" x="170" y="454.99" width="234" height="122" rx="14"/><circle class="well" cx="201" cy="515.99" r="20"/><use xlink:href="#i-scale" transform="translate(187.8,502.79) scale(.55)"/><text x="308" y="487.49" class="main">benchmark.py</text><text x="308" y="510.49" class="sub">equal transcripts?</text><text x="308" y="533.49" class="sub">sequential steps +</text><text x="308" y="556.49" class="sub">speedup</text></g>
+  </g>
+</svg>
