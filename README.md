@@ -1,8 +1,9 @@
-# tdt-decoding-sim
+# Token-and-duration decoding vs. RNN-T
 
-A dependency-light simulation of why **Token-and-Duration Transducer (TDT)** decoding is
-up to ~2.8x faster than classic **RNN-Transducer (RNN-T)** decoding for automatic speech
-recognition — without changing the encoder, the prediction network, or the transcript.
+Compare the number of sequential decoding steps used by a
+**Token-and-Duration Transducer (TDT)** and an **RNN-Transducer (RNN-T)**.
+The simulator holds the transcript fixed while varying clip length and
+silence. It estimates speedup from step counts.
 
 ## What this does and why
 
@@ -48,14 +49,7 @@ How the pieces fit: `benchmark.py` asks `audio_sim.py` for an alignment, wraps i
 `MockJoint`, and hands that joint to both decoder loops. The only difference between the
 two loops is how far the frame counter moves per step — which is the entire point of TDT.
 
-```mermaid
-flowchart LR
-    A[audio_sim.py<br/>synthetic alignment<br/>frames + token positions] --> J[joint_network.py<br/>MockJoint oracle<br/>token head + duration head]
-    J --> R[rnnt_decoder.py<br/>blank advances 1 frame]
-    J --> T[tdt_decoder.py<br/>advance by predicted duration]
-    R --> B[benchmark.py<br/>equal transcripts?<br/>sequential steps + speedup]
-    T --> B
-```
+![Token-and-duration decoding vs. RNN-T workflow from audio_sim.py to benchmark.py](docs/architecture.svg)
 
 ## Run it
 
